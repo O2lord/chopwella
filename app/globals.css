@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* Palette taken from the Chopwella flyer. */
+:root {
+  --background: #141110;
+  --foreground: #fbf1e3;
+  --surface: #1f1a17;
+  --line: #4a3626;
+  --primary: #f28a1e;
+  --brand: #e0301e;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-brand: var(--brand);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body), sans-serif;
+  }
+  h1 {
+    font-family: var(--font-heading), sans-serif;
+  }
+  input {
+    background: var(--surface);
+    accent-color: var(--primary);
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Steam rising off the loading bowl. */
+.steam {
+  opacity: 0.6;
+  animation: steam 1.8s ease-in-out infinite both;
+}
+@keyframes steam {
+  0% { opacity: 0; transform: translateY(8px); }
+  50% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .steam { animation: none; }
+}
+
+/* The flyer's double-line frame with notched scrollwork corners, and its boxed list. */
+/* The outer line stops short of each corner, where the SVG scoop takes over.
+   Like the flyer, both lines are broken by gaps. */
+.menu-frame::before,
+.menu-frame::after {
+  content: "";
+  position: absolute;
+  border: 0 solid var(--primary);
+}
+.menu-frame::before {
+  inset: 0 24px;
+  border-block-width: 2px;
+  mask-image: linear-gradient(to right, #000 27%, transparent 27% 37%, #000 37% 58%, transparent 58% 73%, #000 73%);
+}
+.menu-frame::after {
+  inset: 24px 0;
+  border-inline-width: 2px;
+  mask-image: linear-gradient(to bottom, #000 27%, transparent 27% 33%, #000 33% 39%, transparent 39% 57%, #000 57%);
+}
+/* The inner line only runs out a short way from each corner. */
+.menu-frame-inner {
+  position: absolute;
+  inset: 7px;
+}
+.menu-frame-inner::before,
+.menu-frame-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 0 solid color-mix(in srgb, var(--primary) 60%, var(--background));
+}
+.menu-frame-inner::before {
+  border-block-width: 1px;
+  mask-image: linear-gradient(to right, #000 23%, transparent 23% 77%, #000 77%);
+}
+.menu-frame-inner::after {
+  border-inline-width: 1px;
+  mask-image: linear-gradient(to bottom, #000 22%, transparent 22% 78%, #000 78%);
+}
+/* 112px matches the viewBox, so the scoop meets the straight lines. */
+.menu-corner {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  fill: none;
+  pointer-events: none;
+}
+.menu-corner-outer { stroke: var(--primary); stroke-width: 10; }
+.menu-corner-scroll {
+  stroke: color-mix(in srgb, var(--foreground) 35%, transparent);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Phones have no margin to spare, so the scrolls would sit on top of the text. */
+@media (max-width: 767px) {
+  .menu-corner-scroll { display: none; }
+}
+.menu-box { border: 1px solid var(--primary); border-radius: 6px; padding: 0.75rem; }
+
+/* The flyer's notched section banner. */
+.ribbon {
+  display: inline-block;
+  background: var(--primary);
+  color: var(--background);
+  font-family: var(--font-heading), sans-serif;
+  padding: 0.25rem 1.5rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.75rem) 50%, 100% 100%, 0 100%, 0.75rem 50%);
+}
