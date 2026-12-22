@@ -11,6 +11,8 @@ import { ORDER_CARD_URI, orderCard } from "./cards/order";
 import { callCustomerTool, customerTools } from "./tools/customer";
 import { callKitchenTool, kitchenTools } from "./tools/kitchen";
 import { callOrderingTool, orderingTools } from "./tools/ordering";
+import { PLAN_CARD_URI, planCard } from "./cards/plan";
+import { callPlanTool, planTools } from "./tools/plans";
 
 // A small stateless MCP server: one JSON-RPC message in, one JSON answer out.
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
@@ -29,13 +31,14 @@ const tools = [
   },
   ...customerTools,
   ...orderingTools,
+  ...planTools,
 ];
 
 // Calls per person per minute. check_payment is tighter because it asks the payment provider.
 async function allowed(userId: string, tool: string) {
   const db = createAdminClient();
   const limits: [string, number][] = [["all", 60]];
-  if (tool === "check_payment") limits.push([tool, 6]);
+  if (tool === "check_payment" || tool === "check_plan_payment") limits.push([tool, 6]);
   for (const [bucket, limit] of limits) {
     const { data, error } = await db.rpc("mcp_allow", { p_user: userId, p_bucket: bucket, p_limit: limit });
     // A broken counter must not take the whole connector down.
@@ -52,6 +55,7 @@ const cards = [
   { uri: LINKED_CARD_URI, name: "Linked account", html: linkedCard, domains: () => [] as string[] },
   { uri: MENU_CARD_URI, name: "Today's menu", html: menuCard, domains: () => [new URL(process.env.NEXT_PUBLIC_SUPABASE_URL!).origin] },
   { uri: ORDER_CARD_URI, name: "Order and payment", html: orderCard, domains: () => [] as string[], permissions: { clipboardWrite: {} } },
+  { uri: PLAN_CARD_URI, name: "Meal plan", html: planCard, domains: () => [] as string[], permissions: { clipboardWrite: {} } },
 ];
 
 export async function handleMessage(message: Message, user: McpUser) {
@@ -88,12 +92,14 @@ export async function handleMessage(message: Message, user: McpUser) {
       const ordering = orderingTools.some((t) => t.name === name);
       const kitchen = kitchenTools.some((t) => t.name === name);
       const admin = adminTools.some((t) => t.name === name);
-      if (!admin && !kitchen && !ordering && !customerTools.some((t) => t.name === name)) return fail(-32602, "Unknown tool.");
+      const planning = planTools.some((t) => t.name === name);
+      if (!admin && !kitchen && !ordering && !planning && !customerTools.some((t) => t.name === name)) return fail(-32602, "Unknown tool.");
       if (!allows(user, name)) return reply({ content: [{ type: "text", text: "Your role does not allow that." }], isError: true });
       try {
         const args = (params?.arguments ?? {}) as Record<string, unknown>;
         if (admin) return reply(await callAdminTool(name, args, user));
         if (kitchen) return reply(await callKitchenTool(name, args, user));
+        if (planning) return reply(await callPlanTool(name, args, user));
         return reply(await (ordering ? callOrderingTool(name, args, user) : callCustomerTool(name, user)));
       } catch (error) {
         console.error(`MCP tool ${name} failed`, error);

@@ -33,6 +33,13 @@ export const customerTools = [
     inputSchema: noInput,
     annotations: readOnly,
   },
+  {
+    name: "my_credit",
+    title: "My credit",
+    description: "The person's credit balance and recent credit history.",
+    inputSchema: noInput,
+    annotations: readOnly,
+  },
 ];
 
 export type Result = { content: { type: "text"; text: string }[]; structuredContent?: object; isError?: boolean };
@@ -95,6 +102,18 @@ export async function callCustomerTool(name: string, user: McpUser): Promise<Res
     const line = (a: { id: number; name: string; landmark: string }) =>
       `${a.name || "Location"} [address_id ${a.id}]: ${a.landmark || "saved as a map pin, with no landmark note"}`;
     return answer(data.map(line).join("\n"), { addresses: data });
+  }
+
+  if (name === "my_credit") {
+    const { data, error } = await user.supabase
+      .from("credits")
+      .select("amount, reason, created_at")
+      .eq("user_id", user.id)
+      .order("id", { ascending: false });
+    if (error) throw new Error(`Could not load credit: ${error.message}`);
+    const balance = data.reduce((sum, c) => sum + c.amount, 0);
+    const lines = data.slice(0, 10).map((c) => `${c.created_at.slice(0, 10)}: ${c.amount > 0 ? "+" : "−"}${naira(Math.abs(c.amount))}, ${c.reason}`);
+    return answer([`Credit balance: ${naira(balance)}.`, ...lines].join("\n"));
   }
 
   if (name === "list_orders") {
