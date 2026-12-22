@@ -35,7 +35,7 @@ async function Guarded({ any, children }: Props) {
       <FlyerFrame />
       <div className="md:flex">
         <AppNav permissions={profile.permissions} />
-        <main className="mx-auto w-full min-w-0 max-w-5xl px-5 pb-24 pt-6 md:p-4 md:pb-8">{children}</main>
+        <main className="mx-auto w-full min-w-0 max-w-5xl px-5 pb-[calc(6rem+var(--badge-space,0px))] pt-6 md:p-4 md:pb-8">{children}</main>
       </div>
     </>
   );

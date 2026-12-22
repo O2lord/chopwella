@@ -58,7 +58,7 @@ export default async function KitchenPage() {
           ))}
         </ul>
         {mayStock && (
-          <div className="sticky bottom-20 mt-4 flex justify-end md:bottom-4">
+          <div className="sticky bottom-[calc(5rem+var(--badge-space,0px))] mt-4 flex justify-end md:bottom-4">
             <SaveButton />
           </div>
         )}

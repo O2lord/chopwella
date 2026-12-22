@@ -24,7 +24,7 @@ const dots = { ...small, d: "M8 8a3 3 0 1 0 .1 0M34 22a2 2 0 1 0 .1 0M16 38a1.5 
 
 // `full` is for screens without the header and sidebar.
 export function FlyerFrame({ full = false }: { full?: boolean }) {
-  const inset = full ? "inset-2" : "bottom-[calc(3.75rem+env(safe-area-inset-bottom))] left-1 right-1 top-[4.25rem] md:right-2 md:top-[4.5rem] md:bottom-2 md:left-[14.5rem]";
+  const inset = full ? "inset-2" : "bottom-[calc(3.75rem+env(safe-area-inset-bottom)+var(--badge-space,0px))] left-1 right-1 top-[4.25rem] md:right-2 md:top-[4.5rem] md:bottom-2 md:left-[14.5rem]";
   const left = full ? "left-8" : "left-[16rem]";
   // They sit in the side margins, so they only show on screens wide enough to have margins.
   const doodles = [

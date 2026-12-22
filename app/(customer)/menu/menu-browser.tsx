@@ -207,7 +207,7 @@ export function MenuBrowser({ items, open }: { items: Item[]; open: boolean }) {
       </div>
 
       {open && count > 0 && (
-        <Link href="/checkout" className="sticky bottom-20 z-10 mt-6 flex justify-between gap-6 rounded-md bg-primary p-4 font-semibold text-background shadow-lg md:bottom-4 md:mx-auto md:mt-3 md:w-fit md:min-w-80 md:p-3">
+        <Link href="/checkout" className="sticky bottom-[calc(5rem+var(--badge-space,0px))] z-10 mt-6 flex justify-between gap-6 rounded-md bg-primary p-4 font-semibold text-background shadow-lg md:bottom-4 md:mx-auto md:mt-3 md:w-fit md:min-w-80 md:p-3">
           <span>Checkout, {count} {count === 1 ? "item" : "items"}</span>
           <span>{naira(subtotal)}</span>
         </Link>

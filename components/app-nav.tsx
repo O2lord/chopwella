@@ -48,7 +48,7 @@ export function AppNav({ permissions }: { permissions: Permission[] }) {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-20 flex overflow-x-auto border-t bg-surface pb-[env(safe-area-inset-bottom)] md:sticky md:inset-x-auto md:bottom-auto md:top-16 md:h-[calc(100dvh-4rem)] md:w-56 md:shrink-0 md:flex-col md:gap-1 md:overflow-y-auto md:border-r md:border-t-0 md:p-3"
+      className="fixed inset-x-0 bottom-0 z-20 flex overflow-x-auto border-t bg-surface pb-[calc(env(safe-area-inset-bottom)+var(--badge-space,0px))] md:sticky md:inset-x-auto md:bottom-auto md:top-16 md:h-[calc(100dvh-4rem)] md:w-56 md:shrink-0 md:flex-col md:gap-1 md:overflow-y-auto md:border-r md:border-t-0 md:p-3"
     >
       {links.map((l) => (
         <Link

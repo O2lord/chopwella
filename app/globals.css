@@ -44,6 +44,11 @@
   }
 }
 
+/* Netlify's Free plan adds a badge at the bottom of the screen. On phones the tab bar moves up to stay clear of it. */
+@media (max-width: 767px) {
+  body:has(#nl-badge-frame) { --badge-space: 3.5rem; }
+}
+
 /* Steam rising off the loading bowl. */
 .steam {
   opacity: 0.6;

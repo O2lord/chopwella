@@ -342,7 +342,7 @@ export function PlanBuilder({ foods, saved, discountPercent, start, credit }: { 
         </dialog>
       )}
 
-      <div className="sticky bottom-[calc(3.75rem+env(safe-area-inset-bottom))] md:bottom-2 -mx-4 flex justify-between gap-3 border-t bg-surface p-3">
+      <div className="sticky bottom-[calc(3.75rem+env(safe-area-inset-bottom)+var(--badge-space,0px))] md:bottom-2 -mx-4 flex justify-between gap-3 border-t bg-surface p-3">
         {step > 0 ? <button type="button" className={chip(false)} onClick={() => go(step - 1)}>Back</button> : <span />}
         {step < 2 && (
           <button type="button" className={`${chip(true)} disabled:opacity-40`} disabled={!ready} onClick={() => go(step + 1)}>
